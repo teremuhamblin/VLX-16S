@@ -50,7 +50,6 @@ src="https://img.shields.io/badge/CI-GitHub_Actions-2F4F4F?style=for-the-badge&l
 <img
 src="https://img.shields.io/badge/Config-YAML-2F4F4F?style=for-the-badge&logo=yaml">
 <br>
-<a
 </a>
 </p>
 
