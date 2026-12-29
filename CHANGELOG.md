@@ -16,6 +16,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - Tests unitaires `Tests/test_ecu.cpp` : modes ECU, rupteur, mode dégradé thermique, bornes moteur, capteurs/actionneurs.
 - `.editorconfig`, `.gitattributes`, `CODEOWNERS`, `CODE_OF_CONDUCT.md`, modèle de pull request.
+- Licence Mozilla Public License 2.0 (`LICENSE`).
 
 ### Corrigé
 
