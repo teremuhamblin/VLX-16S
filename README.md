@@ -1,15 +1,21 @@
+[![CI](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml)
+[![Docs](https://github.com/teremuhamblin/VLX-16S/actions/workflows/docs.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/docs.yml)
+
 <div align="center">
 
 # 🪖 VLX‑16S
 
 ### Tactical ECU Simulator — simulateur de calculateur moteur en C++17
 
-[![CI](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml)
+---
+
 [![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](https://en.cppreference.com/w/cpp/17)
 [![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C.svg)](https://cmake.org/)
 [![Licence MPL-2.0](https://img.shields.io/badge/licence-MPL--2.0-blue.svg)](LICENSE)
 [![Documentation en français](https://img.shields.io/badge/docs-fran%C3%A7ais-0055A4.svg)](Docs/README.md)
 [![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/VLX-16S?color=556B2F)](https://github.com/teremuhamblin/VLX-16S/commits/main)
+
+---
 
 **[🚀 Démarrage rapide](#-démarrage-rapide)** ·
 **[🧱 Architecture](#-architecture)** ·
