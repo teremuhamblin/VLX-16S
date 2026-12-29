@@ -1,6 +1,7 @@
 [![CI](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml)
 [![Docs](https://github.com/teremuhamblin/VLX-16S/actions/workflows/docs.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/docs.yml)
 [![Lint](https://github.com/teremuhamblin/VLX-16S/actions/workflows/lint.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/lint.yml)
+[![CodeQL](https://github.com/teremuhamblin/VLX-16S/actions/workflows/codeql.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/codeql.yml)
 
 <div align="center">
 
