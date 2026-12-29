@@ -1,67 +1,32 @@
-# 📘 CHANGELOG — VLX‑16S
+# 📝 Changelog — VLX‑16S
 
-Format basé sur *Keep a Changelog*.  
-Versions suivant *Semantic Versioning*.
+Toutes les modifications notables de **VLX‑16S** sont documentées ici.
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage [SemVer](https://semver.org/lang/fr/).
 
----
+## [Non publié]
 
-## [5.0.0] — 2026-XX-XX
-### Added
-- Nouveau moteur de simulation haute-fidélité (cycle 4T complet)
-- Gestion avancée AFR, knock, lambda, ignition maps
-- Interface Python 2.0 (dashboard tactique)
-- Système de plugins ECU
-- Mode “Stealth” (réduction thermique & bruit moteur)
+### ✨ Amélioré
 
-### Improved
-- Optimisation du cœur ECU (+40% performance)
-- Refonte architecture C++ (Core / IO / Maps)
+- Refonte professionnelle du dépôt : README vitrine, badges, diagramme d'architecture.
+- En-têtes publics unifiés sous `Include/vlx16s/` (`#include "vlx16s/vlx16s.hpp"`) ; suppression des en-têtes dupliqués dans `A-scr/`.
+- `CMakeLists.txt` racine avec bibliothèque `vlx16s_core` et intégration CTest.
+- Workflows GitHub Actions réparés : CI CMake multi-OS, CodeQL C++, lint cppcheck, documentation, release, revue de dépendances.
 
-### Fixed
-- Correction des valeurs d’avance à haut régime
+### Ajouté
 
----
+- Tests unitaires `Tests/test_ecu.cpp` : modes ECU, rupteur, mode dégradé thermique, bornes moteur, capteurs/actionneurs.
+- `.editorconfig`, `.gitattributes`, `CODEOWNERS`, `CODE_OF_CONDUCT.md`, modèle de pull request.
 
-## [4.0.0] — 2026-XX-XX
-### Added
-- Support moteur Diesel 2.2L (profil VT4)
-- CAN-bus virtuel + messages ECU standardisés
-- Mode “Dégradé+” avec sécurité thermique
-- Générateur de logs tactiques
+### Corrigé
 
-### Improved
-- Stabilisation injection en charge élevée
-- Amélioration du modèle thermique
+- Includes cassés des en-têtes publics (`vlx16s/Types.hpp` introuvable).
+- Workflows qui appelaient des outils absents du dépôt (pytest, flake8, `make docs`, `make release`).
+- Roadmap et changelog alignés sur l'état réel du code.
 
----
+## [0.1.0] - 2026-12-29
 
-## [3.0.0] — 2025-XX-XX
-### Added
-- Interface Python (FastAPI) v1.0
-- Visualisation RPM / Load / Temp en temps réel
-- Système de configuration YAML
+### Ajouté
 
-### Improved
-- Courbes d’injection plus réalistes
-- Gestion capteurs plus stable
-
----
-
-## [2.0.0] — 2025-XX-XX
-### Added
-- Modes ECU : Civil / Tactique / Dégradé
-- Profil moteur 1.6L essence
-- Tests unitaires GoogleTest
-
-### Improved
-- Refactoring du modèle moteur
-- Documentation technique initiale
-
----
-
-## [1.0.0] — 2025-XX-XX
-### Added
-- Version initiale du simulateur ECU
-- Modèle moteur minimal (RPM, charge, température)
-- Injection & allumage basiques
-- README + logo + structure du projet
+- Prototype du simulateur : modèle moteur, logique ECU (injection, allumage, modes Idle/Normal/LimpHome/RevLimit), capteurs et actionneurs simulés.
+- Exécutable de démonstration affichant 30 secondes de simulation.
+- Documentation, identité visuelle et gouvernance GitHub initiales.

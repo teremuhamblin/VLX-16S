@@ -32,7 +32,7 @@ Ce document explique comment contribuer proprement et efficacement.
 ---
 
 ## 4. Structure recommandée
-- `A-src/` : cœur du simulateur ECU  
+- `A-scr/` : cœur du simulateur ECU  
 - `Python-interface/` : interface utilisateur  
 - `Include/` : headers, constantes  
 - `Tests/` : tests unitaires  

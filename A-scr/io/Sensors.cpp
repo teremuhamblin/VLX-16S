@@ -1,4 +1,4 @@
-#include "io/Sensors.hpp"
+#include "vlx16s/Sensors.hpp"
 
 namespace vlx::io {
 

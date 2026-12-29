@@ -1,9 +1,6 @@
 #include <iostream>
 #include <iomanip>
-#include "core/Engine.hpp"
-#include "core/ECU.hpp"
-#include "io/Sensors.hpp"
-#include "io/Actuators.hpp"
+#include "vlx16s/vlx16s.hpp"
 
 int main() {
     using namespace vlx;

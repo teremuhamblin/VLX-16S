@@ -1,296 +1,105 @@
-###### README.md >> markdown 
-# 📘 VLX‑16S![VLX-16S Badge](https://img.shields.io/badge/VLX--16S-Tactical%20ECU%20Simulator-2F4F4F?style=for-the-badge&logo=apache&logoColor=C2B280)
-> DOSSIER : ./ ou / (à la racine)
-```md
-- Simulateur complet + ECU tactique inspiré des calculateurs embarqués militaires.  
-- Pensé pour l’ingénierie, la simulation moteur et l’expérimentation logicielle, il offre une architecture robuste, modulaire et réaliste.  
-- Projet open‑source conçu pour les passionnés de mécanique, de défense numérique et de systèmes embarqués.
-```
----
+<div align="center">
 
-<p align="center">
+# 🪖 VLX‑16S
 
-<pre>
-────────────────────────────────────────────────────────────────────────
- T A C T I C A L   E C U   B O O T   S E Q U E N C E
-────────────────────────────────────────────────────────────────────────
+### Tactical ECU Simulator — simulateur de calculateur moteur en C++17
 
-[ BOOT 0x01 ] Initializing core systems............... OK
-[ BOOT 0x02 ] Loading ECU tactical modules............ OK
-[ BOOT 0x03 ] Activating CAN‑BUS interfaces........... OK
-[ BOOT 0x04 ] Running security self‑diagnostics....... OK
-[ BOOT 0x05 ] Deploying HUD tactical interface........ OK
-[ BOOT 0x06 ] Syncing system clocks................... OK
-[ BOOT 0x07 ] Establishing encrypted link............. OK
-[ BOOT 0x08 ] Finalizing boot sequence................ OK
+[![CI](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml/badge.svg)](https://github.com/teremuhamblin/VLX-16S/actions/workflows/ci.yml)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C.svg)](https://en.cppreference.com/w/cpp/17)
+[![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C.svg)](https://cmake.org/)
+[![Documentation en français](https://img.shields.io/badge/docs-fran%C3%A7ais-0055A4.svg)](Docs/README.md)
+[![Dernier commit](https://img.shields.io/github/last-commit/teremuhamblin/VLX-16S?color=556B2F)](https://github.com/teremuhamblin/VLX-16S/commits/main)
 
->>> SYSTEM STATUS : ONLINE
->>> ACCESS LEVEL : ENGINEER / TACTICAL
->>> CHANNEL : SECURE
+**[🚀 Démarrage rapide](#-démarrage-rapide)** ·
+**[🧱 Architecture](#-architecture)** ·
+**[📚 Documentation](Docs/README.md)** ·
+**[🗺️ Roadmap](ROADMAP.md)** ·
+**[🤝 Contribuer](.github/CONTRIBUTING.md)**
 
-────────────────────────────────────────────────────────────────────────
-</pre>
+</div>
 
----
+> [!WARNING]
+> VLX‑16S est un **simulateur logiciel à but pédagogique**. Il ne pilote aucun véhicule réel, ne se connecte à aucun bus CAN physique et ne doit jamais être utilisé pour modifier un calculateur de série.
 
-## 🎨 Identité Visuelle 
->& Charte Graphique
-<p align="left">
-<img
-src="https://img.shields.io/badge/VLX--16S-Tactical_Simulator-556B2F?style=for-the-badge&logo=apache&logoColor=C2B280">
-<img src="https://img.shields.io/badge/Architecture-Modulaire-556B2F?style=for-the-badge">
-<img src="https://img.shields.io/badge/Military--Grade-Yes-556B2F?style=for-the-badge">
+## 🧠 Le projet
 
-<br>
+VLX‑16S modélise, en C++17 modulaire, la boucle de contrôle d'un calculateur moteur (ECU) :
 
-<img
-src="https://img.shields.io/badge/Docs-Markdown-2F4F4F?style=for-the-badge&logo=markdown">
-<img
-src="https://img.shields.io/badge/CI-GitHub_Actions-2F4F4F?style=for-the-badge&logo=githubactions&logoColor=white">
-<img
-src="https://img.shields.io/badge/Config-YAML-2F4F4F?style=for-the-badge&logo=yaml">
-<br>
-</a>
-</p>
+- **Modèle moteur** : régime, charge, température de liquide de refroidissement.
+- **Logique ECU** : temps d'injection, avance à l'allumage, ventilateur, modes de fonctionnement.
+- **Modes de sécurité** : ralenti (`Idle`), normal (`Normal`), dégradé thermique (`LimpHome`), rupteur (`RevLimit`).
+- **Interfaces propres** : capteurs et actionneurs derrière des interfaces abstraites, testables unitairement.
 
-### 🎯 Vision
-- Créer un environnement logiciel évoquant un calculateur tactique, précis, sombre, robuste, inspiré des véhicules militaires modernes.
+## 🚀 Démarrage rapide
 
-### 🎨 Palette de couleurs
-| Couleur | Hex | Usage |
-|--------|------|--------|
-| Vert militaire | #4B5320 | Fond tactique, blocs principaux |
-| Gris acier | #5A5A5A | Interface, bordures, icônes |
-| Noir tactique | #0A0A0A | Fond global, header, contraste |
-| Beige sable | #C2B280 | Titres secondaires, badges |
-| Rouge signal | #B22222 | Alertes, warnings, sécurité |
+Prérequis : un compilateur C++17 (GCC, Clang ou MSVC) et CMake ≥ 3.16.
 
-### 🧩 Typographies
-```schema
-- Orbitron — titres, branding, logo  
-- Roboto Mono — code, données, interface technique  
-- Exo 2 — sous‑titres, badges, éléments secondaires
+```bash
+git clone https://github.com/teremuhamblin/VLX-16S.git
+cd VLX-16S
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure   # tests unitaires
+./build/A-scr/vlx16s                          # simulation 30 s
 ```
 
-### 🪖 Motifs & textures
-- Camouflage digital  
-- Grille hexagonale métallique  
-- Chevrons tactiques  
-- Métal brossé / usure légère  
+Sortie (extrait) :
 
----
-
-### 🧠 Description du Projet
-```md
-> VLX‑16S simule un calculateur moteur (ECU) pour un bloc 1.6L essence/diesel dans un contexte tactique.  
-> Il permet de tester des logiques d’injection, d’allumage, de modes opérationnels et de gestion capteurs.  
-> L’objectif : fournir une base solide pour la simulation embarquée et l’expérimentation moteur.
-```
-
----
-
-### ⚙️ Fonctionnalités
-- Simulation ECU minimaliste (injection, allumage, capteurs)  
-- Modes : Civil, Tactique, Dégradé  
-- Profil moteur configurable (1.6L essence/diesel)  
-- Architecture modulaire C++  
-- Interface Python (optionnelle)  
-- Tests unitaires + CI GitHub Actions  
-- Thème visuel tactique intégré  
-
----
-
-### 🧱 Architecture du Projet
 ```text
-VLX-16S/
-├─ A-src/
-│  ├─ core/            # Modèle moteur, ECU, modes
-│  ├─ io/              # Entrées/sorties, capteurs
-│  └─ main.cpp         # Simulateur minimal
-├─ Include/            # Headers publics
-├─ Python-interface/   # API ou dashboard (optionnel)
-├─ Tests/              # Tests unitaires
-├─ Assets/             # Logos, visuels
-├─ Docs/               # Documentation, charte graphique
-└─ README.md
+VLX-16S - Tactical Engine Control Simulator
+t(s)   rpm    thr   coolant  inj(ms)  adv  mode
+  0.0  850.0   0.0    20.0      1.8  12.7  0
+  5.0  600.0   0.6    21.0      8.8   8.9  1
+ 28.0  813.5   0.2    28.6      4.1  11.5  1
 ```
 
----
+## 🧱 Architecture
 
-### 🚀 Exemple de Code Minimal (main.cpp)
-```cpp
-include <iostream>
-
-include <algorithm>
-
-struct EngineState {
-    double rpm;
-    double load;
-    double coolantTemp;
-};
-
-struct EngineOutputs {
-    double fuelMs;
-    double sparkAdvance;
-};
-
-enum class EcuMode { Civil, Tactique, Degrade };
-
-class EngineModel {
-public:
-    EngineModel() : mode_(EcuMode::Civil) {}
-
-    void setMode(EcuMode m) { mode_ = m; }
-
-    EngineOutputs compute(const EngineState& s) const {
-        EngineOutputs o{};
-        o.fuelMs = baseFuel(s);
-        o.sparkAdvance = baseSpark(s);
-
-        switch (mode_) {
-            case EcuMode::Civil:    o.fuelMs *= 0.95; break;
-            case EcuMode::Tactique: o.fuelMs *= 1.05; o.sparkAdvance += 2; break;
-            case EcuMode::Degrade:  o.fuelMs *= 0.80; o.sparkAdvance -= 5; break;
-        }
-        return o;
-    }
-
-private:
-    EcuMode mode_;
-
-    double baseFuel(const EngineState& s) const {
-        double base = 1.5 + s.load  6.0 + (s.rpm / 1000.0)  0.5;
-        if (s.coolantTemp < 60) base *= 1.2;
-        return base;
-    }
-
-    double baseSpark(const EngineState& s) const {
-        double adv = 8 + (s.rpm / 1000.0) * 4.0;
-        return std::clamp(adv, 5.0, 32.0);
-    }
-};
-
-int main() {
-    EngineModel ecu;
-    EngineState idle{850, 0.2, 80};
-    auto out = ecu.compute(idle);
-    std::cout << "fuel=" << out.fuelMs << "ms, spark=" << out.sparkAdvance << "°\n";
-}
+```mermaid
+flowchart LR
+    S[📡 Sensors] -->|SensorData| ECU[🧠 ECU]
+    ECU -->|ActuatorCommand| A[⚙️ Actuators]
+    A --> E[🔥 Engine]
+    E -->|EngineState| S
 ```
 
----
+| Dossier | Rôle |
+|---|---|
+| `Include/vlx16s/` | En-têtes publics : types, interfaces, classes (`#include "vlx16s/vlx16s.hpp"`) |
+| `A-scr/` | Implémentations C++ (`core/`, `io/`) et exécutable de démonstration |
+| `Tests/` | Tests unitaires exécutés par CTest |
+| `Docs/` | Documentation technique et guides |
+| `Assets/` | Identité visuelle : logos, charte graphique |
+| `Python-interface/` | Emplacement réservé à la future interface Python |
+| `.github/` | CI, templates, gouvernance du projet |
 
-### 🧭 Slogan Officiel
-> Precision. Power. Tactical Control.
+## ⚙️ Modes ECU
 
----
+| Mode | Condition | Comportement |
+|---|---|---|
+| `Idle` | Papillon < 2 % | Injection de ralenti régulée |
+| `Normal` | Fonctionnement nominal | Injection et avance calculées |
+| `LimpHome` | Liquide > 110 °C | Injection plafonnée, ventilateur forcé |
+| `RevLimit` | Régime > 7 000 tr/min | Coupure d'injection |
 
-### 📜 Licence
->Projet sous licence MIT (modifiable selon tes besoins).
+## 📚 Documentation
 
----
+- [Index de la documentation](Docs/README.md) · [Conception](Docs/conception/README.md) · [Moteur](Docs/moteur/moteur.md)
+- [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+- [Sécurité](.github/SECURITY.md) · [Support](.github/SUPPORT.md)
 
-### 🤝 Contributions
-#### 🎖️ Support the Project  
->Sponsor officiel :
-- https://github.com/sponsors/teremuhamblin (github.com in Bing)
->🛠️ Contribue à :
-```md
-- Développement ECU tactique  
-- Simulation moteur 1.6L 32v 438cv  
-- Analyse CAN‑BUS & télémétrie  
-- Systèmes embarqués militaires  
-```
+## 🤝 Contributions
 
->Les contributions sont encouragées :
-```md
-optimisation moteur, nouveaux modes ECU, interface graphique, documentation, modules avancés.
-```
+Les contributions sont bienvenues : voir [CONTRIBUTING.md](.github/CONTRIBUTING.md) et le [code de conduite](.github/CODE_OF_CONDUCT.md). Ouvrez une issue ou une discussion avant tout changement important.
 
----
+## 📜 Licence
 
-<p align="center">
-
-<pre>
-██╗   ██╗██╗     ██╗  ██╗    ███████╗██╗     ██╗  ██╗███████╗
-██║   ██║██║     ██║ ██╔╝    ██╔════╝██║     ██║ ██╔╝██╔════╝
-██║   ██║██║     █████╔╝     █████╗  ██║     █████╔╝ ███████╗
-╚██╗ ██╔╝██║     ██╔═██╗     ██╔══╝  ██║     ██╔═██╗ ╚════██║
- ╚████╔╝ ███████╗██║  ██╗    ██║     ███████╗██║  ██╗███████║
-  ╚═══╝  ╚══════╝╚═╝  ╚═╝    ╚═╝     ╚══════╝╚═╝  ╚═╝╚══════╝
-
-        V L X ‑ 1 6 S   •   T A C T I C A L   S Y S T E M
-──────────────────────────────────────────────────────────────
-</pre>
-</p>
-<p align="center">
-<a href="https://www.fondationlegionetrangere.fr">
-  <img src="https://img.shields.io/badge/Subdivision-Légion_Étrangère-0a3d62?style=for-the-badge&logo=france&logoColor=white" alt="Support Légion étrangère">
-</a>
-<a href="https://www.fondation-armee-de-terre.fr">
-  <img src="https://img.shields.io/badge/Corps-Armée_de_Terre-2d3436?style=for-the-badge&logo=france&logoColor=white" alt="Corps Armée de Terre">
-</a>
-</p>
+Aucune licence n'est encore définie pour ce dépôt : par défaut, tous droits réservés. Une licence open-source sera ajoutée prochainement.
 
 ---
 
-### 📡 Auteur
-- Projet par The MadDoG.tmdg
-- FRANCE.
+<div align="center">
 
----
+**🪖 VLX‑16S** — simuler, comprendre, maîtriser. ⭐ Une étoile fait toujours plaisir !
 
-<p align="center">
-<pre>
-────────────────────────────────────────────────────────────────────────
-</pre>
-</p>
-
-<p align="center">
-<pre>
-[ TERMINAL // VLX‑16S ECU INTERFACE ]───────────────────────────────────
-
-engineer@vlx-16s:~$ status --ecu
-→ ECU STATUS      : NOMINAL
-→ BUS ACTIVITY    : STABLE
-→ DIAGNOSTICS     : NO CRITICAL FAULTS
-→ PROFILE         : TACTICAL_SIMULATION
-
-engineer@vlx-16s:~$ can-monitor --live
-→ LISTENING ON    : CAN0
-→ FILTER          : 0x700 - 0x7FF
-→ MODE            : PASSIVE SNIFF
-
-engineer@vlx-16s:~$ map-load --profile "VLX16S_TACTICAL"
-→ ENGINE MAP      : LOADED
-→ RESPONSE CURVE  : AGGRESSIVE
-→ SAFETY LIMITS   : ENABLED
-
-engineer@vlx-16s:~$ help --short
-→ AVAILABLE CMDS  : status, can-monitor, map-load, diag, secure-link, shutdown
-
-engineer@vlx-16s:~$ █
-</pre>
-
-</p>
-
-<p align="center">
-
-<pre>
-[ HUD GRID ]────────────────────────────────────────────────────────────
-┌─────────────────────────────────────────────────────────────────────┐
-│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
-│ ░   VLX‑16S TACTICAL ECU • LIVE SYSTEM FEED • SECURE CHANNEL       ░ │
-│ ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ │
-└─────────────────────────────────────────────────────────────────────┘
-
-</pre>
-</p>
-<p align="center">
-<a href="https://www.fondationlegionetrangere.fr">
-  <img src="https://img.shields.io/badge/Subdivision-Légion_Étrangère-2F4F4F?style=for-the-badge&logo=france&logoColor=white">
-</a>
-<a href="https://www.fondation-armee-de-terre.fr">
-  <img src="https://img.shields.io/badge/Corps-Armée_de_Terre-8F1F1F?style=for-the-badge&logo=france&logoColor=white">
-</a>
-</p>
+</div>
