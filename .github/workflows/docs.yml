@@ -2,17 +2,39 @@ name: Docs
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build-docs:
+  markdown-links:
+    name: Liens Markdown internes
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Build docs
+      - uses: actions/checkout@v7
+      - name: Vérifier les liens internes
         run: |
-          # Exemple Sphinx / Doxygen
-          make docs
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          from urllib.parse import unquote, urlparse
+          bad = []
+          for md in Path('.').rglob('*.md'):
+              if '.git' in md.parts:
+                  continue
+              for t in re.findall(r'\[[^\]]*\]\(([^)]+)\)', md.read_text(encoding='utf-8', errors='ignore')):
+                  p = urlparse(t)
+                  if p.scheme in ('http', 'https', 'mailto') or t.startswith('#'):
+                      continue
+                  path = unquote(p.path)
+                  if path and not (md.parent / path).exists():
+                      bad.append(f"{md}: {t}")
+          if bad:
+              print("Liens cassés :")
+              print("\n".join(bad))
+              sys.exit(1)
+          print("Tous les liens Markdown internes sont valides.")
+          PY

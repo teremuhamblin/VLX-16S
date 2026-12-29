@@ -2,27 +2,34 @@ name: CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main]
   pull_request:
-    branches: [ main, develop ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
-
+    name: Build & tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
+      - uses: actions/checkout@v7
+      - name: Configurer CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Compiler
+        run: cmake --build build --config Release
+      - name: Tests unitaires
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Simulation de démonstration
+        shell: bash
         run: |
-          pip install -r requirements.txt
-
-      - name: Run tests
-        run: |
-          pytest --maxfail=1 --disable-warnings -q
+          if [ -f build/A-scr/Release/vlx16s.exe ]; then
+            ./build/A-scr/Release/vlx16s.exe | head -5
+          else
+            ./build/A-scr/vlx16s | head -5
+          fi
