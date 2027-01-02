@@ -130,3 +130,10 @@ Ce dépôt fait partie de l’écosystème défense de **teremuhamblin**, articu
 - 🏛️ [LegionUHD](https://github.com/teremuhamblin/LegionUHD)
 - ⚙️ [VxWorks](https://github.com/teremuhamblin/VxWorks)
 - 🔐 [zero-trust](https://github.com/teremuhamblin/zero-trust)
+
+## 🔁 Reproductibilité des builds
+
+- Configurer le build hors source (`cmake -S . -B build`) et ne jamais versionner le répertoire de build.
+- Épingler le type de build (`CMAKE_BUILD_TYPE`) dans chaque rapport de test : un échec en Debug peut disparaître en Release et inversement.
+- Exécuter la suite de tests sous AddressSanitizer et UndefinedBehaviorSanitizer avant toute release, le modèle moteur manipulant des états numériques bornés.
+- Consigner compilateur, version et options dans le rapport de simulation pour rendre un résultat comparable d'une machine à l'autre.
